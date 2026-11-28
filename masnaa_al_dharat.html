@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصنع الذرات | مختبر تركيب الذرة</title>
+<style>
+:root{--bg:#091326;--panel:#111f38;--panel2:#172947;--cyan:#48d9e8;--purple:#a78bfa;--pink:#fb83c5;--text:#f4f7ff;--muted:#b7c4dc;--green:#67e8a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#20295b 0,transparent 34%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{padding:30px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #ffffff18}
+.logo{font-size:25px;font-weight:800;color:var(--cyan)}nav{display:flex;gap:9px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:12px}nav a:hover{background:#ffffff12;color:white}
+main{max-width:1120px;margin:auto;padding:28px 20px}.hero{text-align:center;padding:30px 10px 38px}.eyebrow{color:var(--cyan);font-weight:bold}.hero h1{font-size:clamp(32px,6vw,54px);margin:8px 0}.hero p{color:var(--muted);max-width:700px;margin:0 auto}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.card{background:linear-gradient(145deg,#152641,#101c32);border:1px solid #ffffff16;border-radius:22px;padding:22px;box-shadow:0 12px 35px #0003}.card h2{margin-top:0;font-size:21px}.particles{display:flex;justify-content:center;align-items:center;min-height:245px;position:relative;background:radial-gradient(circle,#253d66 0,#14243e 43%,transparent 70%);border-radius:18px;overflow:hidden}
+.nucleus{width:125px;height:125px;border-radius:50%;background:#263e67;border:2px solid #8ba6d5;display:flex;align-content:center;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px;padding:12px;box-shadow:0 0 35px #48d9e855}
+.particle{width:23px;height:23px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#071326;font-size:12px;font-weight:bold}
+.p{background:#fb7185}.n{background:#c4b5fd}.e{background:#55ddeb}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.control{background:#0b1830;border:1px solid #ffffff18;border-radius:15px;padding:12px;text-align:center}.control strong{display:block;font-size:23px}.control small{color:var(--muted)}
+button{border:0;border-radius:12px;padding:10px 14px;font-weight:bold;cursor:pointer;background:var(--cyan);color:#071326;margin:4px}button.secondary{background:#263a5c;color:white}button:hover{filter:brightness(1.12)}button:focus,a:focus{outline:2px solid white;outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#0b1830;padding:14px;border-radius:14px}.stat span{display:block;color:var(--muted);font-size:13px}.stat b{font-size:24px;color:var(--cyan)}
+.note{color:var(--muted);font-size:13px}.pill{display:inline-block;padding:4px 10px;border-radius:30px;background:#24395b;color:var(--cyan);font-size:13px}
+section{margin-top:22px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quiz-q{padding:14px;background:#0b1830;border-radius:14px;margin:12px 0}.quiz-q label{display:block;padding:5px;color:var(--muted)}#feedback{font-weight:bold;margin-top:10px}.footer{text-align:center;color:var(--muted);padding:30px 10px;border-top:1px solid #ffffff18;margin-top:30px}
+input{width:75px;padding:9px;border-radius:9px;border:1px solid #405578;background:#091326;color:white;font-size:17px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.hero{padding-top:18px}}
+</style>
+</head>
+<body>
+<header><div class="logo">⚛ مصنع الذرات</div><nav><a href="#lab">المختبر</a><a href="#isotopes">النظائر والأيونات</a><a href="#quiz">اختبر نفسك</a><a href="#sources">المصادر</a></nav></header>
+<main>
+<div class="hero"><div class="eyebrow">الفصل الثالث · تركيب الذرة</div><h1>اصنعي ذرتك واكتشفي أسرارها</h1><p>مختبر تعليمي افتراضي يتيح لك تغيير أعداد البروتونات والنيوترونات والإلكترونات، وملاحظة أثرها في هوية الذرة وكتلتها وشحنتها.</p></div>
+<div class="grid" id="lab">
+<div class="card"><h2>🧪 مختبر بناء الذرات</h2><div class="particles"><div class="nucleus" id="nucleus"></div></div>
+<div class="controls">
+<div class="control"><span class="particle p">+</span><strong id="pCount">3</strong><small>بروتونات</small><br><button onclick="change('p',1)">＋ إضافة</button><button class="secondary" onclick="change('p',-1)">－ حذف</button></div>
+<div class="control"><span class="particle n">0</span><strong id="nCount">4</strong><small>نيوترونات</small><br><button onclick="change('n',1)">＋ إضافة</button><button class="secondary" onclick="change('n',-1)">－ حذف</button></div>
+<div class="control"><span class="particle e">−</span><strong id="eCount">3</strong><small>إلكترونات</small><br><button onclick="change('e',1)">＋ إضافة</button><button class="secondary" onclick="change('e',-1)">－ حذف</button></div>
+</div><p class="note">ابدئي من نموذج الليثيوم-7 المتعادل. يمكن تغيير الأعداد لتكوين نماذج افتراضية أخرى.</p><button class="secondary" onclick="resetAtom()">إعادة ضبط الذرة</button></div>
+<div class="card"><h2>📊 بطاقة هوية الذرة</h2><div class="stats">
+<div class="stat"><span>العنصر</span><b id="element">ليثيوم</b></div><div class="stat"><span>العدد الذري</span><b id="atomic">3</b></div>
+<div class="stat"><span>العدد الكتلي</span><b id="mass">7</b></div><div class="stat"><span>الشحنة</span><b id="charge">0</b></div>
+</div><p><span class="pill" id="kind">ذرة متعادلة</span></p><p id="explain" class="note">عدد البروتونات يحدد نوع العنصر، ومجموع البروتونات والنيوترونات هو العدد الكتلي.</p></div>
+</div>
+<section class="card" id="isotopes"><h2>🔎 كاشف النظائر والأيونات</h2><p>قارني بين نموذجين لتعرفي هل هما نظيران، وهل يحمل أي منهما شحنة.</p>
+<div class="compare"><div class="stat"><b>النموذج أ</b><p>بروتونات: 6 · نيوترونات: 6 · إلكترونات: 6</p><span>كربون-12 متعادل</span></div><div class="stat"><b>النموذج ب</b><p>بروتونات: 6 · نيوترونات: 8 · إلكترونات: 5</p><span>كربون-14 موجب الشحنة</span></div></div>
+<p id="isoResult">النموذجان نظيران لأن عدد البروتونات متساوٍ وعدد النيوترونات مختلف. النموذج ب أيون موجب لأن عدد إلكتروناته أقل من عدد بروتوناته.</p>
+</section>
+<section class="card" id="quiz"><h2>🎯 اختبر معلوماتك</h2><p>اختاري الإجابة الصحيحة، ثم اضغطي «تحقّق» لمعرفة النتيجة والتفسير.</p>
+<div class="quiz-q"><b>1. ما الجسيم الذي يحدد هوية العنصر؟</b><label><input type="radio" name="q1" value="a"> النيوترون</label><label><input type="radio" name="q1" value="b"> البروتون</label><label><input type="radio" name="q1" value="c"> الإلكترون</label></div>
+<div class="quiz-q"><b>2. ذرتان لهما العدد نفسه من البروتونات واختلاف في النيوترونات تُسمّيان:</b><label><input type="radio" name="q2" value="a"> أيونين</label><label><input type="radio" name="q2" value="b"> جزيئين</label><label><input type="radio" name="q2" value="c"> نظيرين</label></div>
+<div class="quiz-q"><b>3. ذرة فيها 8 بروتونات و10 إلكترونات شحنتها:</b><label><input type="radio" name="q3" value="a"> −2</label><label><input type="radio" name="q3" value="b"> +2</label><label><input type="radio" name="q3" value="c"> 0</label></div>
+<button onclick="checkQuiz()">تحقّق من إجاباتي</button><button class="secondary" onclick="clearQuiz()">إعادة الاختبار</button><div id="feedback" aria-live="polite"></div></section>
+<section class="card" id="sources"><h2>📚 المصادر والأسماء</h2><p><b>أسماء عضوات المجموعة:</b> تُضاف أسماء العضوات هنا قبل التسليم.</p><ul><li><a href="https://www.khanacademy.org/science/chemistry" target="_blank" rel="noopener">Khan Academy – Chemistry</a></li><li><a href="https://www.britannica.com/science/atom" target="_blank" rel="noopener">Encyclopaedia Britannica – Atom</a></li><li>كتاب العلوم/الكيمياء المدرسي – الفصل الثالث: تركيب الذرة.</li></ul><p class="note">هذا نموذج تعليمي مبسط لعدّ الجسيمات وحساب خصائص الذرة، وليس محاكاة فيزيائية دقيقة لحركة الإلكترونات أو توزيعها المداري.</p></section>
+<div class="footer">مصنع الذرات · تعلّمي بالتجربة والاستكشاف ⚛</div>
+</main>
+<script>
+let atom={p:3,n:4,e:3};
+const names={1:'هيدروجين',2:'هيليوم',3:'ليثيوم',4:'بيريليوم',5:'بورون',6:'كربون',7:'نيتروجين',8:'أكسجين',9:'فلور',10:'نيون',11:'صوديوم',12:'مغنيسيوم',13:'ألومنيوم',14:'سيليكون',15:'فوسفور',16:'كبريت',17:'كلور',18:'أرجون',19:'بوتاسيوم',20:'كالسيوم'};
+function change(k,d){atom[k]=Math.max(0,Math.min(20,atom[k]+d));render()}
+function resetAtom(){atom={p:3,n:4,e:3};render()}
+function render(){
+document.getElementById('pCount').textContent=atom.p;document.getElementById('nCount').textContent=atom.n;document.getElementById('eCount').textContent=atom.e;
+document.getElementById('atomic').textContent=atom.p;document.getElementById('mass').textContent=atom.p+atom.n;
+let c=atom.p-atom.e;document.getElementById('charge').textContent=c>0?'+'+c:c;
+document.getElementById('element').textContent=names[atom.p]|| (atom.p===0?'لا يوجد عنصر محدد':'عنصر غير معروض');
+let kind=c===0?'ذرة متعادلة':c>0?'أيون موجب':'أيون سالب';document.getElementById('kind').textContent=kind;
+document.getElementById('explain').textContent=`لديك ${atom.p} بروتونًا و${atom.n} نيوترونًا و${atom.e} إلكترونًا. العدد الكتلي = ${atom.p+atom.n}، والشحنة = ${atom.p} − ${atom.e} = ${c}.`;
+let nucleus=document.getElementById('nucleus');nucleus.innerHTML='';
+for(let i=0;i<Math.min(atom.p,12);i++){let s=document.createElement('span');s.className='particle p';s.textContent='+';nucleus.appendChild(s)}
+for(let i=0;i<Math.min(atom.n,12);i++){let s=document.createElement('span');s.className='particle n';s.textContent='0';nucleus.appendChild(s)}
+}
+function checkQuiz(){let answers={q1:'b',q2:'c',q3:'a'},why=['البروتونات هي التي تحدد العدد الذري وبالتالي هوية العنصر.','النظائر لها العدد نفسه من البروتونات وتختلف في عدد النيوترونات.','الشحنة = 8 − 10 = −2، لذلك تكون سالبة.'];let score=0,details=[];for(let i=1;i<=3;i++){let v=document.querySelector(`input[name=q${i}]:checked`);if(v&&v.value===answers['q'+i]){score++;details.push('✓ السؤال '+i+': صحيح. '+why[i-1])}else details.push('✗ السؤال '+i+': '+why[i-1])}document.getElementById('feedback').innerHTML=`نتيجتك: ${score} من 3<br>`+details.join('<br>')}
+function clearQuiz(){document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);document.getElementById('feedback').textContent=''}
+render();
+</script>
+</body></html>
